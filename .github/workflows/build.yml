@@ -1,0 +1,46 @@
+name: Build site
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Clone upstream source
+        run: git clone --depth 1 https://github.com/zwxll/galaxy-christmas-tree.git app
+
+      - name: Apply patches
+        run: python3 patch.py
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install and build
+        working-directory: app
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+
+      - name: Publish built files to root
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          find . -maxdepth 1 -mindepth 1 ! -name .git ! -name .github ! -name app ! -name patch.py -exec rm -rf {} +
+          cp -r app/dist/. .
+          touch .nojekyll
+          git add -A
+          git commit -m "build: publish site" || echo "nothing to commit"
+          git push
