@@ -1,0 +1,74 @@
+== GET /pages ==
+{
+  "url": "https://api.github.com/repos/parkerzhangpc/parkerzhangpc.github.io/pages",
+  "status": "errored",
+  "cname": null,
+  "custom_404": false,
+  "html_url": "https://parkerzhangpc.github.io/",
+  "build_type": "legacy",
+  "source": {
+    "branch": "main",
+    "path": "/"
+  },
+  "public": true,
+  "protected_domain_state": null,
+  "pending_domain_unverified_at": null,
+  "https_enforced": true
+}
+
+HTTP:200
+
+== POST /pages enable ==
+{
+  "message": "Resource not accessible by integration",
+  "documentation_url": "https://docs.github.com/rest/pages/pages#create-a-apiname-pages-site",
+  "status": "403"
+}
+
+HTTP:403
+
+== POST /pages/builds ==
+{
+  "status": "queued",
+  "url": "https://api.github.com/repositories/1494469502/pages/builds/latest"
+}
+
+HTTP:201
+
+== GET /pages/builds/latest ==
+{
+  "url": "https://api.github.com/repos/parkerzhangpc/parkerzhangpc.github.io/pages/builds/1459300635",
+  "status": "building",
+  "error": {
+    "message": null
+  },
+  "pusher": {
+    "login": "github-actions[bot]",
+    "id": 41898282,
+    "node_id": "MDM6Qm90NDE4OTgyODI=",
+    "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/github-actions%5Bbot%5D",
+    "html_url": "https://github.com/apps/github-actions",
+    "followers_url": "https://api.github.com/users/github-actions%5Bbot%5D/followers",
+    "following_url": "https://api.github.com/users/github-actions%5Bbot%5D/following{/other_user}",
+    "gists_url": "https://api.github.com/users/github-actions%5Bbot%5D/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/github-actions%5Bbot%5D/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/github-actions%5Bbot%5D/subscriptions",
+    "organizations_url": "https://api.github.com/users/github-actions%5Bbot%5D/orgs",
+    "repos_url": "https://api.github.com/users/github-actions%5Bbot%5D/repos",
+    "events_url": "https://api.github.com/users/github-actions%5Bbot%5D/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/github-actions%5Bbot%5D/received_events",
+    "type": "Bot",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "commit": "aaa9cd54d805ef28ebb21e27a83323c3d0869681",
+  "duration": 0,
+  "created_at": "2026-12-12T23:57:45Z",
+  "updated_at": "2026-12-12T23:57:45Z"
+}
+
+HTTP:200
+
+Sat Dec 12 23:57:47 UTC 2026
