@@ -1,0 +1,43 @@
+name: deploy-pages
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build site from upstream + patch
+        run: |
+          set -e
+          rm -rf build tmp && mkdir -p build tmp
+          cd tmp
+          git clone --depth 1 https://github.com/zwxll/galaxy-christmas-tree.git app
+          cd app
+          cp ../../patch.py .
+          python3 patch.py
+          npm install --registry=https://registry.npmmirror.com --no-audit --no-fund
+          npm run build
+          cp -r dist/. ../../build/
+          touch ../../build/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build
+      - id: deployment
+        uses: actions/deploy-pages@v4
